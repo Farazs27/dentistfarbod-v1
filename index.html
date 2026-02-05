@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DentistFarbod</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Page content behind the intro -->
+  <div id="page-content">
+    <div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#333;">
+      <p>Your Shopify page loads here.</p>
+    </div>
+  </div>
+
+  <!-- ======== CINEMATIC INTRO OVERLAY ======== -->
+  <div id="intro">
+
+    <!-- SVG filter: turbulence displacement for organic shapes -->
+    <svg class="sr-only" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="organic" x="-20%" y="-20%" width="140%" height="140%"
+                color-interpolation-filters="sRGB">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.008"
+            numOctaves="3"
+            seed="5"
+            result="noise" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="200"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="displaced" />
+          <feGaussianBlur in="displaced" stdDeviation="12" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Dark base -->
+    <div id="bg-base"></div>
+
+    <!-- Organic flowing blobs (displaced by turbulence) -->
+    <div id="blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+      <div class="blob blob-5"></div>
+      <div class="blob blob-6"></div>
+      <div class="blob blob-7"></div>
+      <div class="blob blob-8"></div>
+      <div class="blob blob-9"></div>
+      <div class="blob blob-10"></div>
+      <div class="blob blob-11"></div>
+      <div class="blob blob-12"></div>
+    </div>
+
+    <!-- Subtle vignette -->
+    <div id="vignette"></div>
+
+    <!-- Logo centered -->
+    <div id="logo-stage">
+      <div id="logo-wrap">
+        <img id="logo" src="./logo.png" alt="DentistFarbod" />
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
